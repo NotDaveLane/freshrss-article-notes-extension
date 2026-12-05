@@ -248,6 +248,17 @@
 		return JSON.stringify(result);
 	}
 
+	/** The live highlight of the article that covers exactly this quote at this position, if any. */
+	function duplicateOf(state, selector) {
+		return Array.from(state.items.values()).find(function (item) {
+			const other = item.data.source === 'freshrss' ? item.data.selector : null;
+			return other && !item.orphan && item.marks.length > 0 && other.quote.exact === selector.quote.exact
+				&& (other.position && selector.position
+					? other.position.start === selector.position.start && other.position.end === selector.position.end
+					: !other.position && !selector.position);
+		}) || null;
+	}
+
 	function create(state, selector, color, withNote, rect) {
 		const config = settings();
 		const data = {
@@ -428,6 +439,11 @@
 				const saved = { selector: selector, state: state, rect: rect };
 				hideToolbar();
 				window.getSelection().removeAllRanges();
+				const existing = duplicateOf(saved.state, saved.selector);
+				if (existing) {	// the passage is already highlighted: show that highlight, add nothing
+					openPopover(saved.state, existing, existing.marks[0], withNote);
+					return;
+				}
 				create(saved.state, saved.selector, color, withNote, saved.rect);
 			};
 			toolbar.addEventListener('click', function (event) {

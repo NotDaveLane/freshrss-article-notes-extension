@@ -495,6 +495,27 @@ test('clicking a highlight twice on desktop does not scroll the page', async ({ 
 	expect(box.y - (markBox.y + markBox.height)).toBeLessThan(40);
 });
 
+test('selecting an already highlighted passage opens its popover instead of adding a duplicate', async ({ page, request }) => {
+	const id = await reset(request, articles.overlap);
+	const article = await open(page, articles.overlap);
+	await select(article, 'Reproducible builds, no cache');
+	await toolbar(page).getByRole('button', { name: 'Highlight', exact: true }).click();
+	await expect.poll(async () => (await apiHighlights(request, id)).length).toBe(1);
+
+	await select(article, 'Reproducible builds, no cache');
+	await toolbar(page).getByRole('button', { name: 'Add note', exact: true }).click();
+	await expect(page.locator('.articlenotes-popover')).toBeVisible();
+	await expect(article.locator('.articlenotes-hl-item')).toHaveCount(1);
+	expect(await apiHighlights(request, id)).toHaveLength(1);
+
+	// An overlapping but different passage is still created.
+	await page.keyboard.press('Escape');
+	await select(article, 'no cache poisoning, and a');
+	await toolbar(page).getByRole('button', { name: 'Highlight', exact: true }).click();
+	await expect.poll(async () => (await apiHighlights(request, id)).length).toBe(2);
+	await expect(article.locator('.articlenotes-hl-item')).toHaveCount(2);
+});
+
 test('overlapping highlights are both drawn, after a reload too', async ({ page, request }) => {
 	const id = await reset(request, articles.overlap);
 	let article = await open(page, articles.overlap);

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Selecting a passage that is already highlighted and pressing **Highlight** or **Add note** opens that highlight instead of saving a duplicate; overlapping but different passages can still be highlighted.
+
 ### Changed
 
 - The article note editor, the Notes page edit form and the highlight popover now all order their buttons **Save**, **Cancel**/**Close**, **Delete** (Delete was second in the last two).
