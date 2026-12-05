@@ -29,6 +29,7 @@ return array(
 			'counter' => '%1$s / %2$s',
 			'over_limit_one' => 'The note is 1 character too long. Shorten it to save.',
 			'over_limit' => 'The note is %s characters too long. Shorten it to save.',
+			'empty' => 'Write something to save, or use Cancel to close.',
 			'saved' => 'Note saved.',
 			'deleted' => 'Note deleted.',
 			'saving' => 'Saving…',

@@ -726,3 +726,44 @@ test('editing clears a stale error and an over-limit note cannot be saved', asyn
 	await deleteNote(page, article);
 	await expect(page.locator('.articlenotes-status')).toHaveText('Note deleted.');
 });
+
+test('Save on an empty new note explains instead of closing; emptying an existing note confirms the deletion', async ({ page }) => {
+	await page.goto('/i/?state=3');
+	const article = await openArticle(page, 'The hidden costs of microservices');
+	const editor = article.locator('.articlenotes-editor');
+	const textarea = article.getByLabel('Your note on this article');
+	const requests: string[] = [];
+	page.on('request', (request) => {
+		if (request.method() === 'POST' && request.url().includes('ArticleNotes')) {
+			requests.push(request.url());
+		}
+	});
+
+	await trigger(article).click();
+	await textarea.fill('   ');
+	await editor.getByRole('button', { name: 'Save' }).click();
+	await expect(editor).toHaveCount(1);
+	await expect(editor.locator('.articlenotes-error')).toHaveText('Write something to save, or use Cancel to close.');
+	await expect(editor.locator('.articlenotes-error')).not.toContainText('article_notes');
+	await expect(textarea).toBeFocused();
+	expect(requests).toEqual([]);
+	page.once('dialog', (dialog) => dialog.accept());
+	await article.getByRole('button', { name: 'Cancel' }).click();
+	await expect(editor).toHaveCount(0);
+
+	await saveNote(page, article, 'to be emptied');
+	await trigger(article).click();
+	await textarea.fill('');
+	const dialogs: string[] = [];
+	page.once('dialog', (dialog) => {
+		dialogs.push(dialog.message());
+		void dialog.dismiss();
+	});
+	await editor.getByRole('button', { name: 'Save' }).click();
+	await expect(editor).toHaveCount(1);
+	expect(dialogs).toEqual(['Delete your note on this article?']);
+	page.once('dialog', (dialog) => dialog.accept());
+	await editor.getByRole('button', { name: 'Save' }).click();
+	await expect(article.locator('.articlenotes-note')).toHaveCount(0);
+	await expect(page.locator('.articlenotes-status')).toHaveText('Note deleted.');
+});

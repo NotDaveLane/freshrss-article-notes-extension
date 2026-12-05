@@ -65,6 +65,18 @@ deleting a note SHALL be announced through a polite `role="status"` element that
 - **WHEN** a note is saved or deleted
 - **THEN** a `role="status"` element reads "Note saved." or "Note deleted."
 
+### Requirement: Empty Save gives feedback
+
+Pressing Save with a blank note SHALL NOT close the editor silently. Without an existing note it SHALL keep the editor open, make no request, show "Write something to save, or use Cancel to close." in the error message and focus the textarea. With an existing note it SHALL ask the same confirmation as Delete and, once confirmed, delete the note and announce "Note deleted.".
+
+#### Scenario: Empty Save on a new note
+- **WHEN** a user presses Save with a blank textarea and no note
+- **THEN** the editor stays open, the message is shown, the textarea has focus and nothing is posted
+
+#### Scenario: Empty Save on an existing note
+- **WHEN** a user empties an existing note and presses Save
+- **THEN** the Delete confirmation appears; on confirming the note is deleted and "Note deleted." is announced
+
 ### Requirement: Highlight hint in the editor
 
 While the article has no highlight, the note editor SHALL show a help line telling the user to select text in the article
