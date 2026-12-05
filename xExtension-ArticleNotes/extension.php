@@ -412,6 +412,7 @@ final class ArticleNotesExtension extends Minz_Extension {
 				'confirmDiscard' => _t('ext.article_notes.note.confirm_discard'),
 				'overLimit' => _t('ext.article_notes.note.over_limit'),
 				'overLimitOne' => _t('ext.article_notes.note.over_limit_one'),
+				'empty' => _t('ext.article_notes.note.empty'),
 				'saved' => _t('ext.article_notes.note.saved'),
 				'deleted' => _t('ext.article_notes.note.deleted'),
 				'draftRestored' => _t('ext.article_notes.note.draft_restored'),

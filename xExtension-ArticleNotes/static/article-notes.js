@@ -275,6 +275,18 @@
 			if (length(textarea.value) > config.maxLength) {
 				return;
 			}
+			if (textarea.value.trim() === '') {
+				if (!hasNote) {
+					showError(t.empty);
+					textarea.focus();
+					return;
+				}
+				// Saving an empty note deletes it: ask like Delete does and announce it as a deletion.
+				if (window.confirm(t.confirmDelete)) {
+					submit(config.deleteUrl);
+				}
+				return;
+			}
 			submit(config.saveUrl, { note: textarea.value });
 		});
 		cancel.addEventListener('click', function () {
