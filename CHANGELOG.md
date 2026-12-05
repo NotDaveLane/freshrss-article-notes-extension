@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Selecting a passage that is already highlighted and pressing **Highlight** or **Add note** opens that highlight instead of saving a duplicate; overlapping but different passages can still be highlighted.
+
 ### Changed
 
 - Pressing **Save** on an empty new note now keeps the editor open with "Write something to save, or use Cancel to close." instead of closing silently; emptying an existing note and saving asks to confirm the deletion and announces "Note deleted."
