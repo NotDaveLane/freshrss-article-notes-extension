@@ -16,6 +16,18 @@ A fully dockerized FreshRSS instance for developing and testing the ArticleNotes
 - **THEN** it returns successfully only after FreshRSS is installed, the dev user exists and seeding is complete
 - **AND** the login page is served at `/i/`
 
+### Requirement: Configurable host port
+
+The `freshrss` service SHALL publish container port 80 on host port `${FRESHRSS_PORT:-8080}`, where `FRESHRSS_PORT=0`
+picks a free host port, and FreshRSS's base URL SHALL be `${FRESHRSS_BASE_URL:-http://localhost:${FRESHRSS_PORT:-8080}}`.
+Tooling (`bin/*`, Playwright) SHALL reach FreshRSS inside the compose network (`http://freshrss`) and never assume a host
+port; `bin/ci --compat` SHALL start its stacks with `FRESHRSS_PORT=0`.
+
+#### Scenario: Port 8080 already taken
+- **WHEN** host port 8080 is in use and the stack starts with `FRESHRSS_PORT=0`
+- **THEN** it starts on a free host port reported by `docker compose port freshrss 80`
+- **AND** `bin/ci` runs unchanged against it
+
 ### Requirement: Seeded user and API
 
 The instance SHALL use SQLite, have the API enabled and an administrator user whose password and API password

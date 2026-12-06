@@ -745,7 +745,8 @@ docker compose up --build -d --wait   # builds, installs, seeds, and waits until
 ```
 
 - URL: find the port with `docker compose port freshrss 80` (default <http://localhost:8080/>;
-  override with `FRESHRSS_PORT`). Another FreshRSS version: `docker compose down -v`, then
+  override with `FRESHRSS_PORT`, or `FRESHRSS_PORT=0` for any free port so several stacks can run side by side; the
+  test tooling reaches FreshRSS inside the compose network and does not need the host port). Another FreshRSS version: `docker compose down -v`, then
   `FRESHRSS_VERSION=1.27.1 docker compose up --build -d --wait`.
 - Login: `admin` / `freshrss-dev-password` (API password `freshrss-dev-api`). These are
   development-only defaults; override them by copying `.env.example` to `.env`.

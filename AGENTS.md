@@ -29,9 +29,14 @@ full-suite entry point (HTML coverage in `coverage/index.html`); run it after ev
 
 ```sh
 docker compose up --build -d --wait      # ready instance, no manual steps
-docker compose port freshrss 80          # where it listens (default 8080)
+docker compose port freshrss 80          # where it listens on the host (default 8080)
 docker compose down -v                   # reset
 ```
+
+Never assume `localhost:8080`: `FRESHRSS_PORT` sets the host port and `FRESHRSS_PORT=0` picks a free one, so concurrent
+stacks (use distinct `COMPOSE_PROJECT_NAME`s) never clash; resolve the host URL with `docker compose port freshrss 80`.
+Tooling (`bin/*`, Playwright) reaches FreshRSS inside the compose network at `http://freshrss` and is unaffected.
+`FRESHRSS_BASE_URL` overrides FreshRSS's base URL (default `http://localhost:$FRESHRSS_PORT`; read at first install).
 
 Credentials (development only): `admin` / `freshrss-dev-password`, API password `freshrss-dev-api`
 (see `.env.example`). Seed feeds: Hacker News, Lobsters. Tests must use `http://fixtures/feed.xml`,
