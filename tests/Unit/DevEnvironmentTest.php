@@ -28,11 +28,12 @@ final class DevEnvironmentTest extends TestCase {
 
 	public function testNoToolingAssumesTheDefaultHostPort(): void {
 		$root = dirname(__DIR__, 2);
-		$files = array_merge(
-			glob($root . '/bin/*') ?: [],
-			glob($root . '/tests/e2e/*.ts') ?: [],
-			glob($root . '/tests/e2e/{specs,release,screenshots,support}/*.ts', GLOB_BRACE) ?: [],
-		);
+		$files = [];
+		foreach (['/bin/*', '/tests/e2e/*.ts', '/tests/e2e/{specs,release,screenshots,support}/*.ts'] as $pattern) {
+			$matches = glob($root . $pattern, GLOB_BRACE);
+			self::assertIsArray($matches);
+			$files = array_merge($files, $matches);
+		}
 		self::assertNotEmpty($files);
 		foreach ($files as $file) {
 			$content = file_get_contents($file);
