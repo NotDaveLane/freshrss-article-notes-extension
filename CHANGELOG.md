@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The extension's own page (Configuration → Extensions → ArticleNotes) now links to **Article notes settings** and **My notes**, where each user's label and API settings and notes are; its administrator box is titled **Web clients (advanced)** instead of repeating "Allowed client origins" above the field of the same name.
 - Pressing **Save** on an empty new note now keeps the editor open with "Write something to save, or use Cancel to close." instead of closing silently; emptying an existing note and saving asks to confirm the deletion and announces "Note deleted."
 - The article note editor, the Notes page edit form and the highlight popover now all order their buttons **Save**, **Cancel**/**Close**, **Delete** (Delete was second in the last two).
 - A saved note under an article (also inside the Annotations panel) now has a visible **Edit** button, like the highlights do, so touch users can tell it is editable; Cancel or Escape returns focus to it. The block itself is no longer a tab stop; clicking it still opens the editor.

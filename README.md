@@ -173,7 +173,8 @@ and a link to the [OpenAPI document](#openapi). It warns you when you have no AP
 has not allowed API access.
 
 Administrators also have one setting, on the extension's own page (Configuration → Extensions → ArticleNotes → the gear
-icon): **Allowed client origins**, for [web-page clients](#cors-web-page-clients). It is empty by default.
+icon), under **Web clients (advanced)**: **Allowed client origins**, for [web-page clients](#cors-web-page-clients). It is
+empty by default. That page links to **Article notes settings** and **My notes**, since the per-user settings are not on it.
 
 ## API
 
