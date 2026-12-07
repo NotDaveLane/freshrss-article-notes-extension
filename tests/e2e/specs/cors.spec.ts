@@ -92,6 +92,26 @@ test('an allowed origin gets preflight and response headers, any other origin no
 	expect(otherPreflight.headers()['access-control-allow-origin']).toBeUndefined();
 });
 
+test('the administrator page links to the notes settings and the notes, and names the CORS box once', async ({ page }) => {
+	await signIn(page, admin);
+	await page.goto('/i/?c=extension&a=configure&e=ArticleNotes');
+	const form = page.locator('form:has(#articlenotes_allowed_origins)');
+	await expect(form.locator('legend')).toHaveText('Web clients (advanced)');
+	await expect(form.locator('label[for="articlenotes_allowed_origins"]')).toHaveText('Allowed client origins');
+	await expect(page.locator('.post')).not.toContainText('ext.article_notes');
+	const notesLink = page.getByRole('link', { name: 'My notes', exact: true }).and(page.locator('.post a'));
+	await expect(notesLink).toBeVisible();
+	await expect(notesLink).toHaveAttribute('href', /c=ArticleNotes&a=notes/);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(notesLink).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	await page.locator('.post').getByRole('link', { name: 'Article notes settings' }).click();
+	await expect(page.getByRole('heading', { name: 'Article notes settings' })).toBeVisible();
+	await page.goBack();
+	await notesLink.click();
+	await expect(page.getByRole('heading', { name: 'My notes' })).toBeVisible();
+});
+
 test('the settings page is for administrators only', async ({ page }) => {
 	await signIn(page, throwawayUser());
 	const response = await page.goto('/i/?c=extension&a=configure&e=ArticleNotes');

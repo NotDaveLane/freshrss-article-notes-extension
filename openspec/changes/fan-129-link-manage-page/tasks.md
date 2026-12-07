@@ -1,0 +1,3 @@
+- [x] Playwright test: links on the configure page, followed to the settings and Notes pages; legend differs from label; no overflow at 390px
+- [x] Render the links paragraph and rename the legend
+- [x] Spec `client-support`, README and CHANGELOG

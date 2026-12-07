@@ -141,7 +141,8 @@ return array(
 			'next' => 'Next',
 		),
 		'cors' => array(
-			'heading' => 'Allowed client origins',
+			'pages' => 'Your own settings (the label for annotated articles, your API endpoint and how to sign in to it) are under %s; your notes are listed under %s.',
+			'heading' => 'Web clients (advanced)',
 			'label' => 'Allowed client origins',
 			'help' => 'Web pages that may call the ArticleNotes API from a browser, one origin per line, for example https://notes.example.com, moz-extension://<uuid> or chrome-extension://<id>. Leave empty to send no CORS headers (browser extensions with host permissions for this FreshRSS do not need any). Wildcards are not accepted.',
 			'saved' => 'The allowed client origins were saved.',
